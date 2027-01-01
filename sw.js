@@ -1,6 +1,6 @@
 // Works offline: the whole app is cached on first visit.
 // Change VERSION whenever any file changes, so installed copies update.
-const VERSION = 'nazm-9';
+const VERSION = 'nazm-10';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest',
   'fonts/Vazirmatn-Regular.woff', 'fonts/Vazirmatn-Bold.woff',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-180.png'];

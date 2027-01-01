@@ -2,7 +2,7 @@
 {
 /* ---------- text ---------- */
 const TXT = {
-  app: ['نظم', 'Nazm'],
+  app: ['Nazm', 'Nazm'],
   today: ['امروز', 'Today'], month: ['ماه', 'Month'], week: ['هفته', 'Week'], year: ['سال', 'Year'],
   settings: ['تنظیمات', 'Settings'], install: ['نصب', 'Install'],
   tracker: ['پلنر عادت', 'Habit tracker'], calset: ['تقویم', 'Calendar'], yearL: ['سال', 'Year'], monthL: ['ماه', 'Month'],
@@ -359,7 +359,7 @@ let shown = '';
 function render() {
   document.documentElement.dataset.theme = S.theme; $('meta[name=theme-color]').content = THEMES.find(x => x[0] === S.theme)[2];
   document.documentElement.lang = S.lang; document.documentElement.dir = fa() ? 'rtl' : 'ltr';
-  document.title = fa() ? 'نظم، پلنر عادت' : 'Nazm habit planner';
+  document.title = 'Nazm';
   const tabs = ['today', 'gym', 'month', 'week', 'year'].map(k => `<a href="#${k}"${V.view === k ? ' aria-current="page"' : ''}>${IC[k]}<span>${t(k)}</span></a>`).join('');
   $('#top').innerHTML = `<div class="wrap wide"><a class="br" href="#today">${LOGO}<b>${t('app')}</b></a><nav>${tabs}</nav><span class="sp"></span><button class="ib lg" data-a="lang" lang="${fa() ? 'en' : 'fa'}" aria-label="${fa() ? 'English' : 'فارسی'}">${fa() ? 'EN' : 'فا'}</button>${standalone() ? '' : `<button class="btn inst" data-a="install">${IC.install}${t('install')}</button>`}<button class="ib" data-a="settings" aria-label="${t('settings')}">${IC.settings}</button></div>`;
   $('#tabs').innerHTML = tabs;
@@ -444,7 +444,7 @@ function helloDlg() {
 }
 
 /* ---------- install ---------- */
-const VER = 9; // the same number as VERSION in sw.js
+const VER = 10; // the same number as VERSION in sw.js
 let ask = null;
 const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
